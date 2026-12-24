@@ -145,11 +145,7 @@ export default function HomePage() {
           <div className="stats">
             <div className="card stat reveal">
               <strong>
-<<<<<<< HEAD
                 <Counter value={projects.length} />
-=======
-                <Counter value={18} />
->>>>>>> 4d7005f06991915dbc94fdf02b413dadf7433bf0
               </strong>
               <span>Projects in my portfolio</span>
             </div>
