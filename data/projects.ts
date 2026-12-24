@@ -36,7 +36,6 @@ export const categories: { id: Category; label: string }[] = [
 /** Ordered from the most complex project to the simplest. */
 export const projects: Project[] = [
   {
-<<<<<<< HEAD
     title: "Perm",
     image: "/img/opt/perm.webp",
     url: "https://useperm.xyz/",
@@ -82,8 +81,6 @@ export const projects: Project[] = [
       "A comparison platform for timestamped GPU pricing, with model tools, provider requests, and a read-only data API.",
   },
   {
-=======
->>>>>>> 4d7005f06991915dbc94fdf02b413dadf7433bf0
     title: "Covar",
     image: "/img/opt/covar.webp",
     url: "https://covar.vercel.app/",
