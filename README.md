@@ -1,85 +1,74 @@
-<div align="center">
-  <img height="300" src="https://i.pinimg.com/originals/7d/07/a2/7d07a255678962d30d8717dcf5dbd266.gif"  />
-</div>
+# Alfianzyh — Portfolio
 
-###
+Personal portfolio of **Muhammad Alfiansyah**, Undergraduate Student of Information Systems —
+Full-Stack Web2, Web3 & System Developer, Data Analyst & Business Intelligence.
 
-<div align="center">
-  <a href="https://www.linkedin.com/in/muhalfisyah/" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/linkedin/default.svg" width="40" height="30" alt="linkedin logo"  />
-  </a>
-  <a href="https://www.instagram.com/alfianzyh/" target="_blank">
-    <img src="https://raw.githubusercontent.com/maurodesouza/profile-readme-generator/master/src/assets/icons/social/instagram/default.svg" width="40" height="30" alt="instagram logo"  />
-  </a>
-</div>
+Built with **Next.js (App Router)**, **React** and **TypeScript**.
 
-###
+## Pages
 
-<h1 align="center">Hello my fellow programmer, Welcome to my Github page👋</h1>
+| Route        | Content                                                                 |
+| ------------ | ----------------------------------------------------------------------- |
+| `/`          | Hero, services, stats, about teaser, 6 selected projects, "How I work"  |
+| `/about`     | Story (Chapter 01–03), experience, education, certification, skills     |
+| `/portfolio` | 18 projects with filters: Web3, Systems & Web Apps, Data & BI, Frontend |
+| `/contact`   | Contact details, contact form (Formspree), FAQ                          |
 
-###
+Old URLs (`/index.html`, `/about.html`, `/portofolio.html`, `/contact.html`) redirect to the new routes.
 
-<h3 align="center">👨‍💻  About Me</h3>
+## Tech stack
 
-###
+- Next.js App Router, React, TypeScript (strict)
+- Plain CSS with custom properties (`app/globals.css`), light and dark theme
+- `next/font` (Inter, Space Grotesk) and `next/image`
+- Prettier for formatting
 
-<p align="center">My name is Alfian and i'm from Indonesia. <br>I’m an undergraduate student majoring in Information Systems. <br>I have passionate about Web Development, Web Design, and IT Governance<br><br>- 🔭 I’m working as Frontend Web Developer & Web Designer<br>- 📚 I'm currently learning about Laravel & Full Stack Development</p>
+## Getting started
 
-###
+Requires Node.js 20 or newer.
 
-<h3 align="center">🛠 Language and tools</h3>
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-###
+Other scripts:
 
-<div align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" height="35" alt="html5 logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" height="35" alt="css logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" height="35" alt="javascript logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" height="35" alt="react logo"  />
-  <img width="12" />
-  <img src="https://skillicons.dev/icons?i=ts" height="35" alt="typescript logo"  />
-  <img width="12" />
-  <img src="https://skillicons.dev/icons?i=nextjs" height="35" alt="nextjs logo"  />
-  <img width="12" />
-  <img src="https://skillicons.dev/icons?i=tailwind" height="35" alt="tailwindcss logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" height="35" alt="nodejs logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" height="35" alt="bootstrap logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" height="35" alt="php logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" height="35" alt="laravel logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" height="35" alt="npm logo"  />
-  <img width="12" />
-  <img src="https://skillicons.dev/icons?i=vite" height="35" alt="vite logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" height="35" alt="figma logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" height="35" alt="git logo"  />
-</div>
- 
-###
+```bash
+npm run build      # production build
+npm start          # serve the production build
+npm run typecheck  # TypeScript check
+npm run format     # Prettier
+```
 
-<h3 align="center">🔥   My Stats :</h3>
+## Project structure
 
-###
+```
+app/            Routes, root layout, global CSS, 404 page, favicon
+  about/  portfolio/  contact/
+components/     UI components (Navbar, Footer, ProjectGrid, Faq, ContactForm, ...)
+data/           Site content: site.ts, projects.ts, skills.ts, tech.ts, faq.ts
+lib/            Small helpers
+public/img/     Logo and optimised WebP images
+```
 
-<div align="center">
-  <img src="https://nirzak-streak-stats.vercel.app/?user=Alfianzyh&theme=codeSTACKr&hide_border=false" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Alfianzyh&theme=codeSTACKr&hide_border=false&include_all_commits=false&count_private=false&layout=compact" />
-</div>
+## Editing content
 
-###
+- Projects: `data/projects.ts` (order in the file is the order on the site)
+- Skills: `data/skills.ts`
+- FAQ: `data/faq.ts`
+- Name, email, social links, form endpoint: `data/site.ts`
+- Page copy: `app/**/page.tsx`
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Alfianzyh/Alfianzyh/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Alfianzyh/Alfianzyh/output/pacman-contribution-graph.svg">
-  <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/Alfianzyh/Alfianzyh/output/pacman-contribution-graph.svg">
-</picture>
+## Deployment
 
-###
+The simplest option is [Vercel](https://vercel.com): import the repository and deploy, no
+configuration needed. Optionally set `NEXT_PUBLIC_SITE_URL` to the final domain so link previews
+use the correct URL.
+
+## Contact
+
+- Email: muhammad.alfiansyah2805@gmail.com
+- LinkedIn: [muhalfisyah](https://linkedin.com/in/muhalfisyah)
+- GitHub: [@strvntrl](https://github.com/strvntrl)
+- Instagram: [@alfianzyh](https://instagram.com/alfianzyh)
