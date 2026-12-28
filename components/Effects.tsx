@@ -47,14 +47,6 @@ export default function Effects() {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-      const hero = document.querySelector<HTMLElement>(".hero-home");
-      if (hero) {
-        const heroProgress = Math.min(1, Math.max(0, y / (hero.offsetHeight * 0.72)));
-        hero.style.setProperty("--hero-progress", `${heroProgress}`);
-        hero.style.setProperty("--hero-copy-y", `${-heroProgress * 22}px`);
-        hero.style.setProperty("--hero-image-y", `${heroProgress * 30}px`);
-        hero.style.setProperty("--hero-opacity", `${1 - heroProgress * 0.36}`);
-      }
       setShowTop(y > 700);
       ticking = false;
     };

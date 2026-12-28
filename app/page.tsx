@@ -3,6 +3,7 @@ import Link from "next/link";
 import Counter from "@/components/Counter";
 import CtaSection from "@/components/CtaSection";
 import Icon from "@/components/Icon";
+import Logo from "@/components/Logo";
 import ProjectGrid from "@/components/ProjectGrid";
 import Socials from "@/components/Socials";
 import TechMarquee from "@/components/TechMarquee";
@@ -13,24 +14,14 @@ import { delay } from "@/lib/delay";
 export default function HomePage() {
   return (
     <>
-      <section className="hero hero-home">
-        <div className="container hero-topline reveal">
-          <span>Independent digital portfolio</span>
-          <span>
-            Surabaya, Indonesia <i /> 2026
-          </span>
-        </div>
+      <section className="hero">
         <div className="container hero-grid">
-          <div className="hero-copy">
+          <div>
             <div className="status reveal">
               <i></i>Undergraduate Student of Information Systems
             </div>
-            <h1 className="hero-title reveal" style={delay(1)}>
-              <small>Hello there, I’m</small>
-              <span className="hero-first">Muhammad</span>
-              <span className="hero-last">
-                Alfiansyah<span className="hero-period">.</span>
-              </span>
+            <h1 className="reveal" style={delay(1)}>
+              <small>Hello there, I’m</small>Muhammad <span className="grad">Alfiansyah</span>
             </h1>
             <div className="typed-line reveal" style={delay(2)}>
               <Typed
@@ -58,29 +49,37 @@ export default function HomePage() {
               <Socials label="Find me" />
             </div>
           </div>
-          <figure className="portrait portrait-editorial reveal zoom" style={delay(2)}>
-            <div className="portrait-topline">
-              <span>Portrait / 01</span>
-              <span>SYS — ID</span>
-            </div>
+          <div className="portrait reveal zoom" style={delay(2)}>
+            <div className="halo"></div>
+            <div className="ring"></div>
+            <div className="ticks" />
+            <div className="scan" />
+            <span className="coords tl">
+              <b>SYS</b> / 01
+            </span>
+            <span className="coords br">
+              SURABAYA <b>·</b> ID
+            </span>
             <Image
-              src="/img/opt/profile4.webp"
-              alt="Muhammad Alfiansyah sitting in a white polo shirt"
-              width={1000}
-              height={990}
+              src="/img/opt/pp.webp"
+              alt="Portrait of Muhammad Alfiansyah"
+              width={900}
+              height={1026}
               priority
             />
-            <figcaption className="portrait-caption">
-              <span>Information Systems</span>
-              <span>Web / Web3 / Data</span>
-            </figcaption>
-          </figure>
+            <div className="float-chip c1">
+              <Logo id="i-react" color="#61DAFB" />
+              <Logo id="i-nextdotjs" /> Full-Stack Web
+            </div>
+            <div className="float-chip c2">
+              <Logo id="i-tableau" color="#E97627" /> Data & BI
+            </div>
+            <div className="float-chip c3">
+              <Logo id="i-solana" color="#9945FF" /> Web3
+            </div>
+          </div>
         </div>
-        <div className="container hero-footline" aria-hidden="true">
-          <span>Profile · projects · process</span>
-          <span className="hero-footline-rule" />
-          <span>Built with intention, from Surabaya</span>
-        </div>
+        <div className="scroll-hint" aria-hidden="true"></div>
       </section>
       <TechMarquee />
       <section id="services">
