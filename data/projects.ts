@@ -38,6 +38,25 @@ export const categories: { id: Category; label: string }[] = [
 /** Ordered from the most complex project to the simplest. */
 export const projects: Project[] = [
   {
+    title: "GhostByte",
+    image: "/img/opt/ghostbyte.webp",
+    url: "https://ghostbyte-v2.vercel.app/",
+    category: "web3",
+    tags: [
+      { label: "Next.js", logos: [{ id: "i-nextdotjs" }] },
+      { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
+      { label: "Tailwind CSS", logos: [{ id: "i-tailwindcss", color: "#06B6D4" }] },
+      { label: "Solidity", logos: [{ id: "i-solidity" }] },
+      { label: "viem", logos: [] },
+      { label: "Hono", logos: [] },
+      { label: "Neon Postgres", logos: [{ id: "i-postgresql", color: "#4169E1" }] },
+    ],
+    description:
+      "A non-custodial token launcher and on-chain risk analysis app for Robinhood Chain. Users launch fixed-supply ERC-20 tokens from their own wallet and inspect contract behavior through bytecode and storage checks, risk evidence, and liquidity data. This is a pre-launch mainnet build and has not been audited.",
+    summary:
+      "A Robinhood Chain token launcher and contract scanner. Non-custodial, pre-launch, and not yet audited.",
+  },
+  {
     title: "Perm",
     image: "/img/opt/perm.webp",
     url: "https://useperm.xyz/",
