@@ -47,9 +47,12 @@ export const projects: Project[] = [
       { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
       { label: "Tailwind CSS", logos: [{ id: "i-tailwindcss", color: "#06B6D4" }] },
       { label: "Solidity", logos: [{ id: "i-solidity" }] },
-      { label: "viem", logos: [] },
-      { label: "Hono", logos: [] },
-      { label: "Neon Postgres", logos: [{ id: "i-postgresql", color: "#4169E1" }] },
+      { label: "viem", logos: [{ id: "i-viem" }] },
+      { label: "Hono", logos: [{ id: "i-hono" }] },
+      {
+        label: "Neon Postgres",
+        logos: [{ id: "i-neon" }, { id: "i-postgresql", color: "#4169E1" }],
+      },
     ],
     description:
       "A non-custodial token launcher and on-chain risk analysis app for Robinhood Chain. Users launch fixed-supply ERC-20 tokens from their own wallet and inspect contract behavior through bytecode and storage checks, risk evidence, and liquidity data. This is a pre-launch mainnet build and has not been audited.",
@@ -66,7 +69,7 @@ export const projects: Project[] = [
       { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
       { label: "Solidity", logos: [{ id: "i-solidity" }] },
       { label: "Hardhat", logos: [{ id: "g-hardhat", color: "#E0A800" }] },
-      { label: "viem", logos: [] },
+      { label: "viem", logos: [{ id: "i-viem" }] },
       { label: "PostgreSQL", logos: [{ id: "i-postgresql", color: "#4169E1" }] },
     ],
     description:
@@ -83,11 +86,11 @@ export const projects: Project[] = [
       { label: "Next.js", logos: [{ id: "i-nextdotjs" }] },
       { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
       { label: "Tailwind CSS", logos: [{ id: "i-tailwindcss", color: "#06B6D4" }] },
-      { label: "Hono", logos: [] },
-      { label: "Drizzle ORM", logos: [] },
+      { label: "Hono", logos: [{ id: "i-hono" }] },
+      { label: "Drizzle ORM", logos: [{ id: "i-drizzle" }] },
       { label: "Rust", logos: [{ id: "i-rust" }] },
       { label: "Solidity", logos: [{ id: "i-solidity" }] },
-      { label: "viem", logos: [] },
+      { label: "viem", logos: [{ id: "i-viem" }] },
     ],
     description:
       "A scanner and guard layer for Robinhood Chain that checks quote matching, simulates transactions, and evaluates token risk before signing. It returns an explicit allow, deny, or abstain verdict rather than labeling an asset as simply safe.",
@@ -104,8 +107,8 @@ export const projects: Project[] = [
       { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
       { label: "Tailwind CSS", logos: [{ id: "i-tailwindcss", color: "#06B6D4" }] },
       { label: "PostgreSQL", logos: [{ id: "i-postgresql", color: "#4169E1" }] },
-      { label: "Drizzle ORM", logos: [] },
-      { label: "viem", logos: [] },
+      { label: "Drizzle ORM", logos: [{ id: "i-drizzle" }] },
+      { label: "viem", logos: [{ id: "i-viem" }] },
       { label: "Framer Motion", logos: [{ id: "i-framer" }] },
     ],
     linkLabel: "Visit live site",
@@ -247,6 +250,9 @@ export const projects: Project[] = [
       {
         label: "Neon Postgres",
         logos: [
+          {
+            id: "i-neon",
+          },
           {
             id: "i-postgresql",
             color: "#4169E1",
