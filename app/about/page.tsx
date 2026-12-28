@@ -11,42 +11,48 @@ export const metadata: Metadata = { title: "About" };
 export default function AboutPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container split">
-          <div>
-            <span className="crumb reveal">
-              <b>Profile</b> / About
-            </span>
-            <h1 className="reveal" style={delay(1)}>
-              I’m Muhammad Alfiansyah, a{" "}
-              <span className="grad">Full-Stack Web2, Web3 & System</span> Developer
-            </h1>
-            <p className="reveal" style={delay(2)}>
-              Undergraduate Student of Information Systems at State University of Surabaya. Data
-              Analyst & Business Intelligence. Focused on Information Systems Management & Digital
-              Humanism.
-            </p>
-            <div className="hero-cta reveal" style={delay(3)}>
-              <Link href="/contact" className="btn btn-primary">
-                Get in touch <Icon name="arrow" />
-              </Link>
-              <Link href="/portfolio" className="btn btn-ghost">
-                See my work
-              </Link>
-            </div>
+      <section className="page-hero about-hero">
+        <div className="container">
+          <div className="page-indexline reveal">
+            <span>02 / Profile</span>
+            <span>Background & experience</span>
           </div>
-          <div className="photo-frame reveal right" style={delay(2)}>
-            <Image
-              src="/img/opt/profile4.webp"
-              alt="Muhammad Alfiansyah"
-              width={1000}
-              height={990}
-            />
-            <div className="badge">
-              <Icon name="pin" className="line-ico" />
-              <span>
-                Surabaya<small>Indonesia</small>
+          <div className="split">
+            <div>
+              <span className="crumb reveal">
+                <b>Profile</b> / About
               </span>
+              <h1 className="reveal" style={delay(1)}>
+                I’m Muhammad Alfiansyah, a{" "}
+                <span className="grad">Full-Stack Web2, Web3 & System</span> Developer
+              </h1>
+              <p className="reveal" style={delay(2)}>
+                Undergraduate Student of Information Systems at State University of Surabaya. Data
+                Analyst & Business Intelligence. Focused on Information Systems Management & Digital
+                Humanism.
+              </p>
+              <div className="hero-cta reveal" style={delay(3)}>
+                <Link href="/contact" className="btn btn-primary">
+                  Get in touch <Icon name="arrow" />
+                </Link>
+                <Link href="/portfolio" className="btn btn-ghost">
+                  See my work
+                </Link>
+              </div>
+            </div>
+            <div className="photo-frame reveal right" style={delay(2)}>
+              <Image
+                src="/img/opt/profile4.webp"
+                alt="Muhammad Alfiansyah"
+                width={1000}
+                height={990}
+              />
+              <div className="badge">
+                <Icon name="pin" className="line-ico" />
+                <span>
+                  Surabaya<small>Indonesia</small>
+                </span>
+              </div>
             </div>
           </div>
         </div>

@@ -9,8 +9,12 @@ export const metadata: Metadata = { title: "Contact" };
 export default function ContactPage() {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero contact-hero">
         <div className="container">
+          <div className="page-indexline reveal">
+            <span>04 / Contact</span>
+            <span>Start a conversation</span>
+          </div>
           <span className="crumb reveal">
             <b>Get in touch</b> / Contact
           </span>
@@ -23,7 +27,7 @@ export default function ContactPage() {
           </p>
         </div>
       </section>
-      <section style={{ paddingTop: "20px" }}>
+      <section className="contact-section" style={{ paddingTop: "20px" }}>
         <div className="container contact-grid">
           <div className="info">
             <a className="card reveal" href="mailto:muhammad.alfiansyah2805@gmail.com">

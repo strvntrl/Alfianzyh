@@ -50,7 +50,8 @@ export default function ProjectCard({ project, index, compact, hidden }: Props) 
         <h3>{project.title}</h3>
         <p>{compact ? (project.summary ?? project.description) : project.description}</p>
         <span className="more">
-          {project.category === "data" ? "View on Tableau Public" : "Visit live site"}{" "}
+          {project.linkLabel ??
+            (project.category === "data" ? "View on Tableau Public" : "Visit live site")}{" "}
           <Icon name="arrow" />
         </span>
       </div>

@@ -47,6 +47,14 @@ export default function Effects() {
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      const hero = document.querySelector<HTMLElement>(".hero-home");
+      if (hero) {
+        const heroProgress = Math.min(1, Math.max(0, y / (hero.offsetHeight * 0.72)));
+        hero.style.setProperty("--hero-progress", `${heroProgress}`);
+        hero.style.setProperty("--hero-copy-y", `${-heroProgress * 22}px`);
+        hero.style.setProperty("--hero-image-y", `${heroProgress * 30}px`);
+        hero.style.setProperty("--hero-opacity", `${1 - heroProgress * 0.36}`);
+      }
       setShowTop(y > 700);
       ticking = false;
     };
@@ -116,8 +124,9 @@ export default function Effects() {
         const rect = tilt.getBoundingClientRect();
         const px = (event.clientX - rect.left) / rect.width - 0.5;
         const py = (event.clientY - rect.top) / rect.height - 0.5;
-        tilt.style.transition = "transform .1s linear, border-color .4s, box-shadow .5s";
-        tilt.style.transform = `perspective(900px) rotateX(${-py * 7}deg) rotateY(${px * 9}deg) translateY(-6px)`;
+        tilt.style.transition =
+          "transform .12s cubic-bezier(.2,.8,.2,1), border-color .4s, box-shadow .5s";
+        tilt.style.transform = `perspective(1000px) rotateX(${-py * 10}deg) rotateY(${px * 12}deg) translateY(-8px) scale(1.012)`;
       }
       tilted = tilt;
 

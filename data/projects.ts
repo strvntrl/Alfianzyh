@@ -12,6 +12,8 @@ export type Project = {
   description: string;
   /** Short description, shown on the home page. */
   summary?: string;
+  /** Override for project links that are not Tableau dashboards. */
+  linkLabel?: string;
 };
 
 export const categories: { id: Category; label: string }[] = [
@@ -41,9 +43,12 @@ export const projects: Project[] = [
     url: "https://useperm.xyz/",
     category: "web3",
     tags: [
-      { label: "Robinhood Chain", logos: [] },
-      { label: "Uniswap v3 / v4", logos: [] },
-      { label: "Transparent fee rebate", logos: [] },
+      { label: "Next.js", logos: [{ id: "i-nextdotjs" }] },
+      { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
+      { label: "Solidity", logos: [{ id: "i-solidity" }] },
+      { label: "Hardhat", logos: [{ id: "g-hardhat", color: "#E0A800" }] },
+      { label: "viem", logos: [] },
+      { label: "PostgreSQL", logos: [{ id: "i-postgresql", color: "#4169E1" }] },
     ],
     description:
       "A multi-venue swap router on Robinhood Chain that compares eligible Uniswap v3 and v4 routes on net output, makes Perm’s fee and rebate visible, and records an on-chain settlement receipt.",
@@ -56,9 +61,14 @@ export const projects: Project[] = [
     url: "https://www.zguard.tech/",
     category: "web3",
     tags: [
-      { label: "Robinhood Chain", logos: [] },
-      { label: "Transaction guard", logos: [] },
-      { label: "Token risk scanner", logos: [] },
+      { label: "Next.js", logos: [{ id: "i-nextdotjs" }] },
+      { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
+      { label: "Tailwind CSS", logos: [{ id: "i-tailwindcss", color: "#06B6D4" }] },
+      { label: "Hono", logos: [] },
+      { label: "Drizzle ORM", logos: [] },
+      { label: "Rust", logos: [{ id: "i-rust" }] },
+      { label: "Solidity", logos: [{ id: "i-solidity" }] },
+      { label: "viem", logos: [] },
     ],
     description:
       "A scanner and guard layer for Robinhood Chain that checks quote matching, simulates transactions, and evaluates token risk before signing. It returns an explicit allow, deny, or abstain verdict rather than labeling an asset as simply safe.",
@@ -71,10 +81,15 @@ export const projects: Project[] = [
     url: "https://www.arkancloud.xyz/",
     category: "data",
     tags: [
-      { label: "GPU price index", logos: [] },
-      { label: "Provider snapshots", logos: [] },
-      { label: "Read-only data API", logos: [] },
+      { label: "Next.js", logos: [{ id: "i-nextdotjs" }] },
+      { label: "TypeScript", logos: [{ id: "i-typescript", color: "#3178C6" }] },
+      { label: "Tailwind CSS", logos: [{ id: "i-tailwindcss", color: "#06B6D4" }] },
+      { label: "PostgreSQL", logos: [{ id: "i-postgresql", color: "#4169E1" }] },
+      { label: "Drizzle ORM", logos: [] },
+      { label: "viem", logos: [] },
+      { label: "Framer Motion", logos: [{ id: "i-framer" }] },
     ],
+    linkLabel: "Visit live site",
     description:
       "A GPU price index that normalizes timestamped snapshots from public provider pricing pages and verified listings. It brings model comparisons, cost and fit tools, rent-versus-buy analysis, provider requests, reports, and a read-only data API into one place.",
     summary:

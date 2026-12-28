@@ -2497,3 +2497,1637 @@ footer {
     font-size: 0.55rem !important;
   }
 }
+
+/* =========================================================
+   Intentional motion system — interaction first, ornament second
+   ========================================================= */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 180ms;
+  --t-mid: 320ms;
+  --t-slow: 720ms;
+}
+
+/* Scroll reveals land with a little weight; existing inline delays create the rhythm. */
+.js .reveal {
+  transform: translate3d(0, 24px, 0);
+  filter: blur(3px);
+  transition:
+    opacity var(--t-slow) var(--ease-out),
+    transform var(--t-slow) var(--ease-out),
+    filter var(--t-slow) var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 75ms);
+}
+.js .reveal.left {
+  transform: translate3d(-28px, 0, 0);
+}
+.js .reveal.right {
+  transform: translate3d(28px, 0, 0);
+}
+.js .reveal.zoom {
+  transform: scale(0.965);
+}
+.js .reveal.in {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Navigational feedback stays crisp and tied to the pointer. */
+.nav-links a {
+  transition:
+    color var(--t-fast) ease,
+    background var(--t-fast) ease,
+    transform var(--t-fast) var(--ease-out);
+}
+.nav-links a:hover {
+  transform: translateY(-1px);
+}
+.nav-links a.active::before {
+  box-shadow: 0 0 0 3px var(--glow);
+  animation: nav-dot-in 260ms var(--ease-out) both;
+}
+@keyframes nav-dot-in {
+  from {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Tactile controls: lift on hover, settle on press. */
+.btn,
+.icon-btn,
+.filters button,
+.faq-item button,
+.socials a {
+  -webkit-tap-highlight-color: transparent;
+}
+.btn {
+  transition:
+    transform var(--t-mid) var(--ease-out),
+    box-shadow var(--t-mid) ease,
+    background var(--t-fast) ease,
+    border-color var(--t-fast) ease,
+    color var(--t-fast) ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active,
+.icon-btn:active,
+.filters button:active,
+.socials a:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+.btn svg,
+.project .more svg,
+.foot-links a::after {
+  transition-timing-function: var(--ease-out);
+}
+.icon-btn:hover {
+  transform: translateY(-2px);
+}
+.icon-btn.theme-btn:hover {
+  transform: translateY(-2px) rotate(8deg);
+}
+
+/* Cards respond with depth and a fine light edge, never a neon flash. */
+.card {
+  isolation: isolate;
+  transition:
+    transform 420ms var(--ease-out),
+    border-color var(--t-mid) ease,
+    box-shadow 420ms var(--ease-out),
+    background-color var(--t-mid) ease;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 12% auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--acc), transparent);
+  opacity: 0;
+  transform: scaleX(0.55);
+  transition:
+    opacity var(--t-mid) ease,
+    transform 420ms var(--ease-out);
+  pointer-events: none;
+}
+.card:hover::after,
+.card:focus-visible::after {
+  opacity: 0.72;
+  transform: scaleX(1);
+}
+.card > * {
+  z-index: 1;
+}
+.card:hover {
+  box-shadow:
+    0 18px 46px -30px var(--acc),
+    var(--shadow);
+}
+
+/* Project cards: clear image-to-content response and an obvious visit affordance. */
+.project {
+  transform-style: preserve-3d;
+  transition:
+    transform 460ms var(--ease-out),
+    border-color var(--t-mid) ease,
+    box-shadow 460ms var(--ease-out);
+}
+.project .thumb {
+  isolation: isolate;
+}
+.project .thumb::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--acc) 22%, transparent),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity 420ms ease;
+  pointer-events: none;
+}
+.project:hover .thumb::before,
+.project:focus-visible .thumb::before {
+  opacity: 1;
+}
+.project .thumb img {
+  transition:
+    transform 700ms var(--ease-out),
+    filter 500ms ease;
+  will-change: transform;
+}
+.project:hover .thumb img,
+.project:focus-visible .thumb img {
+  transform: scale(1.045);
+}
+.project .go {
+  transform: translateY(6px) scale(0.86);
+  opacity: 0;
+  transition:
+    transform 280ms var(--ease-out),
+    opacity 220ms ease,
+    background-color var(--t-fast) ease;
+}
+.project:hover .go,
+.project:focus-visible .go {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+.project h3 {
+  transition:
+    color var(--t-fast) ease,
+    transform var(--t-mid) var(--ease-out);
+}
+.project:hover h3,
+.project:focus-visible h3 {
+  transform: translateX(3px);
+}
+.project .chip {
+  transition:
+    border-color var(--t-fast) ease,
+    background-color var(--t-fast) ease,
+    transform var(--t-mid) var(--ease-out);
+}
+.project:hover .chip {
+  border-color: color-mix(in srgb, var(--acc) 34%, var(--line));
+}
+
+/* Services and process: motion reinforces the active card, not every object at once. */
+.service .ico,
+.step .ico,
+.edu .ico,
+.skill-col .ico {
+  transition:
+    transform 360ms var(--ease-out),
+    background-color var(--t-mid) ease,
+    box-shadow var(--t-mid) ease;
+}
+.service:hover .ico,
+.step:hover .ico,
+.edu:hover .ico,
+.skill-col:hover .ico {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 30px -16px var(--acc);
+}
+.service .num,
+.step-no {
+  transition:
+    color 300ms ease,
+    -webkit-text-stroke-color 300ms ease,
+    transform 420ms var(--ease-out);
+}
+.service:hover .num,
+.step:hover .step-no {
+  transform: translateY(-3px);
+}
+.skill-col li {
+  transition:
+    transform var(--t-mid) var(--ease-out),
+    background var(--t-fast) ease,
+    color var(--t-fast) ease,
+    border-color var(--t-fast) ease;
+}
+.skill-col li:hover {
+  transform: translateY(-2px);
+}
+
+/* Portrait framing gets a restrained idle drift and responds to hover. */
+@keyframes floaty {
+  from {
+    transform: translateY(-3px);
+  }
+  to {
+    transform: translateY(3px);
+  }
+}
+.float-chip,
+.photo-frame .badge {
+  transition:
+    border-color var(--t-mid) ease,
+    box-shadow var(--t-mid) ease,
+    background-color var(--t-mid) ease;
+}
+.float-chip:hover,
+.photo-frame .badge:hover {
+  border-color: color-mix(in srgb, var(--acc) 55%, var(--line));
+  box-shadow:
+    0 14px 36px -22px var(--acc),
+    var(--shadow);
+}
+.photo-frame img {
+  transition:
+    transform 700ms var(--ease-out),
+    box-shadow 500ms ease;
+}
+.photo-frame:hover img {
+  transform: scale(1.018);
+}
+
+/* Small feedback details across forms and accordions. */
+.field input,
+.field textarea {
+  transition:
+    border-color var(--t-mid) ease,
+    box-shadow var(--t-mid) ease,
+    background-color var(--t-mid) ease;
+}
+.field label {
+  transition:
+    color var(--t-fast) ease,
+    transform 260ms var(--ease-out),
+    top 260ms var(--ease-out);
+}
+.faq-item .plus {
+  transition:
+    transform 360ms var(--ease-out),
+    background-color var(--t-mid) ease,
+    border-color var(--t-mid) ease,
+    color var(--t-mid) ease;
+}
+.faq-item .ans {
+  transition: grid-template-rows 460ms var(--ease-out);
+}
+.faq-item button:hover {
+  color: var(--acc);
+}
+.socials a {
+  transition:
+    transform var(--t-mid) var(--ease-out),
+    background-color var(--t-mid) ease,
+    color var(--t-mid) ease,
+    border-color var(--t-mid) ease;
+}
+.socials a:hover {
+  transform: translateY(-3px);
+}
+
+/* Allow touch users the same cues without hover-only hidden content. */
+@media (hover: none) {
+  .project .go {
+    transform: none;
+    opacity: 1;
+  }
+  .project .thumb::before {
+    opacity: 0.22;
+  }
+}
+
+/* Respect motion preferences, including the extra transitions above. */
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal,
+  .project .thumb img,
+  .service .ico,
+  .step .ico,
+  .edu .ico,
+  .skill-col .ico,
+  .card,
+  .btn,
+  .icon-btn,
+  .filters button,
+  .socials a,
+  .faq-item .ans {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   ALFIANSYAH — personal work archive / art direction pass
+   Less dashboard chrome. More editorial structure and authored detail.
+   ========================================================= */
+:root {
+  --bg: #f5f8fc;
+  --bg-2: #ffffff;
+  --card: #ffffff;
+  --card-2: #eef3fa;
+  --line: rgba(13, 39, 72, 0.14);
+  --text: #101d2d;
+  --muted: #58697d;
+  --acc: #145be8;
+  --on-acc: #ffffff;
+  --acc-2: #77aaf5;
+  --acc-3: #d9e8ff;
+  --glow: rgba(20, 91, 232, 0.1);
+  --nav: rgba(245, 248, 252, 0.94);
+  --shadow: 0 18px 44px -32px rgba(13, 39, 72, 0.32);
+  --r: 8px;
+}
+[data-theme="dark"] {
+  --bg: #081421;
+  --bg-2: #0c1a2a;
+  --card: #0e1d2e;
+  --card-2: #13243a;
+  --line: rgba(210, 229, 255, 0.14);
+  --text: #eef5ff;
+  --muted: #a0b0c3;
+  --acc: #83b8ff;
+  --on-acc: #07172a;
+  --acc-2: #468cff;
+  --acc-3: #24466d;
+  --glow: rgba(94, 162, 255, 0.13);
+  --nav: rgba(8, 20, 33, 0.94);
+  --shadow: 0 20px 54px -34px rgba(0, 0, 0, 0.8);
+}
+
+html {
+  background: var(--bg);
+}
+body {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(50% - 620px),
+      var(--line) calc(50% - 620px),
+      transparent calc(50% - 619px)
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(50% + 620px),
+      var(--line) calc(50% + 620px),
+      transparent calc(50% + 621px)
+    ),
+    var(--bg);
+  color: var(--text);
+}
+.bg .blob,
+.bg .noise,
+.bg .aurora {
+  display: none;
+}
+.bg .grid {
+  background-size: 80px 80px;
+  opacity: 0.18;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 74%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 74%);
+}
+[data-theme="dark"] .bg .grid {
+  opacity: 0.13;
+}
+.container {
+  width: min(1240px, 100% - 48px);
+}
+section {
+  padding-block: clamp(76px, 9vw, 124px);
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.045em;
+}
+h1 {
+  font-size: clamp(3.4rem, 7.4vw, 6.8rem);
+  line-height: 0.96;
+}
+h2 {
+  font-size: clamp(2.25rem, 4.2vw, 4rem);
+  line-height: 1.02;
+}
+.grad {
+  background: none;
+  color: var(--acc);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+/* A full-width masthead replaces the floating pill navigation. */
+.nav {
+  top: 0;
+  left: 0;
+  transform: none;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px max(24px, calc((100vw - 1240px) / 2));
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--nav);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition:
+    background 220ms ease,
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 220ms ease;
+}
+.nav.scrolled {
+  top: 0;
+  box-shadow: none;
+}
+.nav.hide {
+  transform: translateY(-110%);
+}
+.brand {
+  font-size: 1.04rem;
+  letter-spacing: -0.04em;
+}
+.brand img {
+  height: 27px;
+}
+.nav-links {
+  gap: clamp(12px, 2.2vw, 30px);
+}
+.nav-links a {
+  padding: 10px 2px;
+  border-radius: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: transparent !important;
+}
+.nav-links a.active {
+  color: var(--text);
+}
+.nav-links a.active::before {
+  display: none;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+.nav-links a:hover {
+  color: var(--text);
+  transform: none;
+}
+.nav-right {
+  gap: 10px;
+}
+.nav-right .icon-btn {
+  border-radius: 5px;
+  width: 38px;
+  height: 38px;
+  background: transparent;
+}
+.nav-right .btn {
+  border-radius: 5px;
+}
+
+/* Home becomes a typographic cover with a real portrait plate, not an orbit widget. */
+.hero.hero-home {
+  min-height: min(900px, 100svh);
+  display: block;
+  padding-top: 118px;
+  padding-bottom: 24px;
+  position: relative;
+}
+.hero-topline,
+.hero-footline,
+.portrait-topline,
+.portrait-caption,
+.page-indexline,
+.archive-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-topline {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(34px, 6vw, 76px);
+}
+.hero-topline > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.hero-topline i {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.hero-grid {
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.75fr);
+  align-items: center;
+  gap: clamp(44px, 8vw, 116px);
+}
+.hero-copy {
+  min-width: 0;
+  padding-bottom: 26px;
+}
+.hero .status {
+  border: 0;
+  border-left: 2px solid var(--acc);
+  border-radius: 0;
+  background: transparent;
+  padding: 2px 0 2px 12px;
+  margin-bottom: clamp(24px, 4vw, 44px);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+.hero .status i,
+.hero .status i::after {
+  display: none;
+}
+.hero h1.hero-title {
+  margin: 0;
+  font-size: clamp(4rem, 9.2vw, 8.3rem);
+  line-height: 0.82;
+  letter-spacing: -0.085em;
+  font-weight: 600;
+}
+.hero-title small {
+  display: block;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font: 500 0.105em/1.3 var(--mono);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+.hero-title small::before {
+  content: "↳ ";
+  color: var(--acc);
+}
+.hero-title .hero-first,
+.hero-title .hero-last {
+  display: block;
+}
+.hero-title .hero-last {
+  color: var(--acc);
+}
+.hero-period {
+  color: var(--text);
+}
+.hero .typed-line {
+  margin: clamp(25px, 3.4vw, 42px) 0 13px;
+  font-family: var(--mono);
+  font-size: clamp(0.92rem, 1.5vw, 1.14rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  min-height: 1.7em;
+}
+.hero .typed-line .typed {
+  color: var(--text);
+  text-shadow: none;
+  border-bottom: 1px solid var(--acc);
+  padding-bottom: 4px;
+}
+.hero .caret {
+  height: 1em;
+  width: 1px;
+  box-shadow: none;
+}
+.hero p.lead {
+  max-width: 46ch;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+.hero-cta {
+  margin-top: 28px;
+  gap: 10px;
+}
+.hero .btn {
+  border-radius: 5px;
+}
+.hero .btn-primary {
+  box-shadow: none;
+}
+.hero .btn-primary:hover {
+  box-shadow: 0 8px 18px -12px var(--acc);
+}
+.hero .socials {
+  margin-top: 24px;
+}
+.hero .socials span {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+}
+.hero .socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  box-shadow: none;
+}
+.portrait.portrait-editorial {
+  position: relative;
+  width: min(100%, 430px);
+  aspect-ratio: 0.82;
+  margin: 0 0 0 auto;
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: 12px 12px 0 color-mix(in srgb, var(--acc) 10%, transparent);
+}
+.portrait-editorial::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.portrait-editorial::after,
+.portrait-editorial .halo,
+.portrait-editorial .ring,
+.portrait-editorial .ticks,
+.portrait-editorial .scan,
+.portrait-editorial .coords,
+.portrait-editorial .float-chip {
+  display: none !important;
+}
+.portrait-editorial img {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center 25%;
+  border-radius: 3px;
+  filter: none;
+  background: #d9d9d9;
+}
+.portrait-topline,
+.portrait-caption {
+  position: relative;
+  z-index: 1;
+  min-height: 24px;
+  padding-inline: 4px;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+.portrait-caption {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.hero-footline {
+  margin-top: clamp(38px, 5vw, 64px);
+  justify-content: flex-start;
+  font-size: 0.62rem;
+}
+.hero-footline-rule {
+  height: 1px;
+  width: min(260px, 28vw);
+  background: var(--line);
+}
+.hero .scroll-hint {
+  display: none;
+}
+
+/* Shared section rhythm: numbered labels and hard edges instead of floating glass. */
+.eyebrow,
+.crumb,
+.page-indexline,
+.archive-bar {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--acc);
+  margin-bottom: 16px;
+}
+.eyebrow::before {
+  content: "—";
+  width: auto;
+  background: none;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.eyebrow::after {
+  display: none;
+}
+.section-head {
+  align-items: end;
+  margin-bottom: 38px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.section-head h2 {
+  max-width: 16ch;
+}
+.section-head > p {
+  max-width: 38ch;
+  font-size: 0.92rem;
+}
+
+/* Replace bento-glass panels with a typographic service index. */
+.bento {
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: transparent;
+}
+.service,
+.service:nth-child(1),
+.service:nth-child(2),
+.service:nth-child(3),
+.service:nth-child(4) {
+  grid-column: span 3;
+  min-height: 260px;
+  padding: clamp(22px, 3.2vw, 42px);
+  border-radius: 0;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+.service::before,
+.service::after {
+  display: none;
+}
+.service .ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 4px;
+  margin-bottom: 38px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  color: var(--acc);
+  box-shadow: none;
+}
+.service .ico svg {
+  width: 20px;
+  height: 20px;
+}
+.service h3 {
+  max-width: 20ch;
+  margin: 0 0 12px;
+  font-size: clamp(1.15rem, 1.7vw, 1.55rem);
+}
+.service p {
+  max-width: 48ch;
+  font-size: 0.9rem;
+}
+.service .num {
+  top: 30px;
+  right: 30px;
+  color: var(--acc);
+  font-size: 0.78rem;
+  -webkit-text-stroke: 0;
+  opacity: 0.8;
+}
+.service:hover .num {
+  color: var(--text);
+}
+
+/* Summary metrics read like a quiet data row, not three generic cards. */
+.stats {
+  gap: 0;
+  margin-top: 42px;
+  border-block: 1px solid var(--line);
+}
+.stat,
+.stat.card {
+  padding: 22px 28px 22px 0;
+  border: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+.stat:last-child {
+  border-right: 0;
+  padding-left: 28px;
+}
+.stat:nth-child(2) {
+  padding-left: 28px;
+}
+.stat::before,
+.stat::after {
+  display: none;
+}
+.stat strong {
+  font-size: clamp(2.5rem, 4vw, 3.7rem);
+  text-shadow: none;
+}
+.stat > span {
+  font-size: 0.69rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* About page: narrative spine and unboxed portrait; retain all existing copy. */
+.page-hero {
+  padding-top: clamp(142px, 16vw, 196px);
+  padding-bottom: clamp(36px, 5vw, 60px);
+}
+.page-hero h1 {
+  max-width: 13ch;
+  font-size: clamp(3.2rem, 7vw, 6.5rem);
+}
+.page-hero p {
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.page-hero .split {
+  align-items: end;
+  grid-template-columns: 1.15fr 0.72fr;
+  gap: clamp(38px, 8vw, 112px);
+}
+.page-hero .split h1 {
+  max-width: 12ch;
+}
+.page-hero .photo-frame {
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  padding: 8px;
+  background: var(--card);
+}
+.page-hero .photo-frame::before {
+  display: none;
+}
+.page-hero .photo-frame img {
+  border-radius: 2px;
+  aspect-ratio: 0.88;
+  object-position: center 18%;
+}
+.page-hero .photo-frame .badge {
+  right: -24px;
+  bottom: 24px;
+  border-radius: 4px;
+  background: var(--bg);
+  box-shadow: var(--shadow);
+}
+.timeline {
+  gap: 0;
+  padding-left: 30px;
+}
+.timeline::before {
+  width: 1px;
+  background: var(--line);
+}
+.t-item,
+.t-item.card {
+  border-radius: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+  padding: 28px 30px 30px 0;
+}
+.t-item::before {
+  display: none;
+}
+.t-item::after {
+  left: -36px;
+  top: 36px;
+  width: 9px;
+  height: 9px;
+  background: var(--bg);
+  border: 2px solid var(--acc);
+  box-shadow: none;
+}
+.t-item .chip {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+}
+.duo figure {
+  border-radius: 4px;
+}
+
+/* Portfolio archive: one feature-size project followed by a compact indexed grid. */
+.portfolio-hero .page-indexline {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(38px, 6vw, 76px);
+}
+.portfolio-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.65fr);
+  align-items: end;
+  gap: clamp(32px, 7vw, 96px);
+}
+.portfolio-intro h1 {
+  max-width: 10ch;
+}
+.portfolio-intro p {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  border-left: 1px solid var(--acc);
+}
+.portfolio-collection {
+  padding-top: 0;
+}
+.archive-bar {
+  justify-content: flex-start;
+  padding: 14px 0;
+  margin-bottom: 20px;
+  border-block: 1px solid var(--line);
+}
+.archive-bar span:nth-child(2) {
+  margin-left: auto;
+  color: var(--acc);
+}
+.portfolio-collection .projects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  perspective: none;
+}
+.portfolio-collection .project {
+  grid-column: span 4;
+  display: flex;
+  border-radius: 4px;
+  background: var(--card);
+  box-shadow: none;
+}
+.portfolio-collection .project:first-child {
+  grid-column: span 7;
+  grid-row: span 2;
+}
+.portfolio-collection .project:nth-child(2) {
+  grid-column: span 5;
+}
+.portfolio-collection .project:first-child .thumb {
+  flex: 1;
+  min-height: 300px;
+}
+.portfolio-collection .project:nth-child(2) .thumb {
+  aspect-ratio: 16 / 8;
+}
+.portfolio-collection .project .thumb {
+  border-bottom: 1px solid var(--line);
+}
+.portfolio-collection .project .body {
+  padding: 20px 22px 22px;
+}
+.portfolio-collection .project:first-child .body {
+  padding: 24px 26px 28px;
+}
+.portfolio-collection .project .tags {
+  gap: 5px;
+}
+.portfolio-collection .project .chip {
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+}
+.portfolio-collection .project h3 {
+  font-size: clamp(1.15rem, 1.65vw, 1.5rem);
+}
+.portfolio-collection .project:first-child h3 {
+  font-size: clamp(1.7rem, 2.7vw, 2.7rem);
+}
+.portfolio-collection .project .more {
+  padding-top: 20px;
+  color: var(--acc);
+}
+.portfolio-collection .filters {
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 24px;
+}
+.portfolio-collection .filters button {
+  padding: 10px 16px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+.portfolio-collection .filters button:hover,
+.portfolio-collection .filters button.active {
+  border-bottom-color: var(--acc);
+  background: transparent;
+  color: var(--text);
+}
+
+/* Contact: structured directory beside the form, not a stack of floating tiles. */
+.contact-hero .container > h1 {
+  max-width: 12ch;
+}
+.contact-grid {
+  grid-template-columns: minmax(240px, 0.74fr) minmax(0, 1.26fr);
+  gap: clamp(28px, 6vw, 76px);
+  align-items: start;
+}
+.contact-grid .info {
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+.contact-grid .info .card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.contact-grid .info .card::before,
+.contact-grid .info .card::after {
+  display: none;
+}
+.contact-grid .info .card .ico {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--acc);
+}
+.contact-grid .info .card:hover .ico {
+  background: var(--acc);
+  color: var(--on-acc);
+}
+.contact-grid .info .card small {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+}
+.contact-grid .info .card strong {
+  font-size: 0.9rem;
+}
+.contact-grid .form {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--card);
+  box-shadow: none;
+}
+.contact-grid .field input,
+.contact-grid .field textarea {
+  border-radius: 3px;
+  background: var(--bg);
+}
+
+/* CTA and footer close the folio with a calm signature rather than a spinning orbit. */
+.cta-box {
+  border-radius: 5px;
+  background: var(--card);
+  text-align: left;
+  padding: clamp(32px, 7vw, 86px);
+  box-shadow: none;
+}
+.cta-box h2 {
+  max-width: 12ch;
+  margin: 0 0 18px;
+}
+.cta-box p {
+  margin: 0 0 28px;
+}
+.cta-box .orbit {
+  display: none;
+}
+footer {
+  margin-top: 0;
+  padding: 54px 0 24px;
+  background: var(--bg-2);
+}
+.foot-grid {
+  gap: 28px;
+}
+.giant {
+  text-align: left;
+  font-size: clamp(4rem, 12vw, 10rem);
+  margin: 52px 0 18px;
+  line-height: 0.82;
+  opacity: 0.52;
+}
+.copy {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+}
+
+/* Responsive adjustments keep the composition, not just the columns, intact. */
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.78fr);
+    gap: 40px;
+  }
+  .hero h1.hero-title {
+    font-size: clamp(4rem, 9vw, 6.5rem);
+  }
+  .portrait.portrait-editorial {
+    width: 100%;
+  }
+  .portfolio-collection .project:first-child {
+    grid-column: span 7;
+  }
+  .portfolio-collection .project:nth-child(2) {
+    grid-column: span 5;
+  }
+  .portfolio-collection .project:nth-child(n + 3) {
+    grid-column: span 6;
+  }
+}
+@media (max-width: 760px) {
+  .container {
+    width: min(100% - 32px, 560px);
+  }
+  .nav {
+    min-height: 66px;
+    padding-inline: 16px;
+  }
+  .nav.open {
+    border-bottom-color: var(--line);
+  }
+  .nav-links {
+    gap: 0;
+  }
+  .nav-links a {
+    padding: 11px 12px;
+    border-radius: 0;
+  }
+  .nav-links a::after {
+    left: 12px;
+    right: 12px;
+    bottom: 5px;
+  }
+  .nav .btn-sm {
+    display: none;
+  }
+  .hero.hero-home {
+    min-height: auto;
+    padding-top: 98px;
+    padding-bottom: 24px;
+  }
+  .hero-topline {
+    margin-bottom: 28px;
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .hero-copy {
+    order: 2;
+    padding-bottom: 0;
+  }
+  .portrait.portrait-editorial {
+    order: 1;
+    width: min(78%, 330px);
+    margin: 0 auto;
+    aspect-ratio: 0.98;
+    box-shadow: 7px 7px 0 color-mix(in srgb, var(--acc) 10%, transparent);
+  }
+  .hero h1.hero-title {
+    font-size: clamp(3.7rem, 15vw, 5.5rem);
+  }
+  .hero .status {
+    margin-bottom: 24px;
+  }
+  .hero-footline {
+    margin-top: 32px;
+  }
+  .bento {
+    grid-template-columns: 1fr;
+  }
+  .service,
+  .service:nth-child(1),
+  .service:nth-child(2),
+  .service:nth-child(3),
+  .service:nth-child(4) {
+    grid-column: 1 / -1;
+    min-height: auto;
+    padding: 24px;
+  }
+  .service .ico {
+    margin-bottom: 28px;
+  }
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .stat,
+  .stat.card,
+  .stat:nth-child(2),
+  .stat:last-child {
+    padding: 18px 10px;
+  }
+  .stat strong {
+    font-size: clamp(1.8rem, 8vw, 2.7rem);
+  }
+  .stat > span {
+    font-size: 0.56rem;
+  }
+  .page-hero .split,
+  .portfolio-intro,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-hero .photo-frame {
+    width: min(78%, 360px);
+    margin: 24px auto 0;
+  }
+  .page-hero .split h1 {
+    font-size: clamp(3.1rem, 13vw, 5rem);
+  }
+  .portfolio-hero .page-indexline {
+    margin-bottom: 34px;
+  }
+  .portfolio-intro {
+    gap: 22px;
+  }
+  .portfolio-intro h1 {
+    font-size: clamp(3.2rem, 14vw, 5rem);
+  }
+  .portfolio-intro p {
+    max-width: 48ch;
+  }
+  .archive-bar {
+    font-size: 0.58rem;
+  }
+  .portfolio-collection .projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .portfolio-collection .project:first-child,
+  .portfolio-collection .project:nth-child(2),
+  .portfolio-collection .project:nth-child(n + 3) {
+    grid-column: span 1;
+    grid-row: auto;
+  }
+  .portfolio-collection .project:first-child {
+    grid-column: 1 / -1;
+  }
+  .portfolio-collection .project:first-child .thumb {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .portfolio-collection .project .body,
+  .portfolio-collection .project:first-child .body {
+    padding: 14px;
+  }
+  .portfolio-collection .project .tags {
+    max-height: 54px;
+    overflow: hidden;
+  }
+  .portfolio-collection .project .chip {
+    font-size: 0.55rem;
+    padding: 5px 8px;
+  }
+  .portfolio-collection .project p {
+    font-size: 0.8rem;
+  }
+  .portfolio-collection .project:first-child h3 {
+    font-size: 1.5rem;
+  }
+  .contact-grid {
+    gap: 30px;
+  }
+  .contact-grid .form {
+    padding: 22px;
+  }
+  .cta-box {
+    text-align: left;
+    padding: 30px 22px;
+  }
+  .cta-box h2 {
+    margin-left: 0;
+  }
+  .giant {
+    font-size: clamp(3.2rem, 16vw, 6.4rem);
+  }
+}
+@media (max-width: 420px) {
+  .nav .brand {
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .nav .brand img {
+    height: 24px;
+  }
+  .nav-right {
+    gap: 6px;
+  }
+  .hero-topline > span:first-child {
+    max-width: 14ch;
+  }
+  .hero-topline > span:last-child {
+    text-align: right;
+  }
+  .hero .socials {
+    justify-content: flex-start;
+  }
+  .portfolio-collection .projects {
+    grid-template-columns: 1fr;
+  }
+  .portfolio-collection .project:first-child {
+    grid-column: auto;
+  }
+}
+
+.about-hero > .container > .page-indexline,
+.contact-hero > .container > .page-indexline {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(32px, 5vw, 60px);
+}
+@media (max-width: 760px) {
+  .about-hero > .container > .page-indexline,
+  .contact-hero > .container > .page-indexline {
+    margin-bottom: 30px;
+    font-size: 0.58rem;
+  }
+}
+
+/* The opening sequence has a readable beat: greeting, name, then portrait. */
+.hero-copy {
+  translate: 0 var(--hero-copy-y, 0px);
+  opacity: var(--hero-opacity, 1);
+  transition:
+    translate 80ms linear,
+    opacity 120ms linear;
+}
+.portrait-editorial {
+  translate: 0 var(--hero-image-y, 0px);
+  transition:
+    translate 80ms linear,
+    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms ease;
+}
+.hero-footline-rule {
+  position: relative;
+  overflow: hidden;
+}
+.hero-footline-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--acc);
+  transform: scaleX(var(--hero-progress, 0));
+  transform-origin: left;
+}
+.hero-title.in .hero-first,
+.hero-title.in .hero-last {
+  display: block;
+  clip-path: inset(0 100% 0 0);
+  animation: type-block-reveal 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.hero-title.in .hero-last {
+  animation-delay: 120ms;
+}
+@keyframes type-block-reveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-0.035em);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+}
+.portrait-editorial.in {
+  animation: portrait-plate-in 940ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.portrait-editorial.in img {
+  animation: portrait-image-in 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 100ms;
+}
+.portrait-editorial::before {
+  transform: scale(0.985);
+  transform-origin: center;
+  transition:
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms ease;
+}
+.portrait-editorial:hover {
+  border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+  box-shadow: 18px 18px 0 color-mix(in srgb, var(--acc) 14%, transparent);
+}
+.portrait-editorial:hover::before {
+  transform: scale(1);
+  border-color: color-mix(in srgb, var(--acc) 22%, transparent);
+}
+@keyframes portrait-plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(34px) rotate(1.2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
+  }
+}
+@keyframes portrait-image-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.035);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+/* Scroll and hover have physical feedback across the work archive. */
+.portfolio-collection .project {
+  transition:
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms ease,
+    box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.portfolio-collection .project:hover,
+.portfolio-collection .project:focus-visible {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 54px -38px var(--acc);
+}
+.portfolio-collection .project:first-child:hover,
+.portfolio-collection .project:first-child:focus-visible {
+  transform: translateY(-8px) rotate(-0.25deg);
+}
+.portfolio-collection .project::before {
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.portfolio-collection .project:hover::before,
+.portfolio-collection .project:focus-visible::before {
+  opacity: 0.6;
+}
+.filters button {
+  position: relative;
+  transition:
+    color 220ms ease,
+    border-color 240ms ease,
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.filters button:hover {
+  transform: translateY(-2px);
+}
+
+/* Hover state reveals a single blue accent path on service and timeline entries. */
+.service {
+  position: relative;
+  transition:
+    background-color 280ms ease,
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.service::before {
+  display: block;
+  content: "";
+  position: absolute;
+  inset: auto auto 0 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 0;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 1;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.service:hover::before,
+.service:focus-within::before {
+  transform: scaleX(1);
+}
+.service:hover {
+  background-color: color-mix(in srgb, var(--card-2) 56%, transparent);
+}
+.t-item {
+  transition:
+    padding-left 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 300ms ease;
+}
+.t-item:hover {
+  padding-left: 10px;
+}
+.t-item:hover::after {
+  background: var(--acc);
+  box-shadow: 0 0 0 5px var(--glow);
+  transition:
+    background-color 220ms ease,
+    box-shadow 280ms ease;
+}
+
+@media (max-width: 760px) {
+  .hero-copy {
+    translate: 0 calc(var(--hero-copy-y, 0px) * 0.35);
+  }
+  .portrait-editorial {
+    translate: 0 calc(var(--hero-image-y, 0px) * 0.35);
+  }
+  .hero-title.in .hero-first,
+  .hero-title.in .hero-last {
+    animation-duration: 760ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title.in .hero-first,
+  .hero-title.in .hero-last,
+  .portrait-editorial.in,
+  .portrait-editorial.in img {
+    animation: none !important;
+    clip-path: none !important;
+  }
+  .hero-copy,
+  .portrait-editorial {
+    translate: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Route changes now feel like turning to the next sheet, not a hard cut. */
+.route-arrive {
+  animation: route-sheet-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes route-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(2px);
+  }
+  72% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+.project:focus-visible,
+.service:focus-within,
+.contact-grid .info a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-arrive {
+    animation: none !important;
+  }
+}
